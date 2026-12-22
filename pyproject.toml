@@ -1,0 +1,48 @@
+[project]
+name = "green-candle"
+version = "0.2.0"
+description = "Read-only prediction-market data foundation. No trading capability exists."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.4",
+    "httpx>=0.28",
+    "polars>=1.30",
+    "pyarrow>=20",
+    "pydantic>=2.11",
+    "zstandard>=0.23",
+]
+
+[project.scripts]
+green-candle = "green_candle.cli:main"
+
+[dependency-groups]
+dev = [
+    "pip-audit>=2.9",
+    "pytest>=8.4",
+    "ruff>=0.12",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/green_candle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs/evidence"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DTZ", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S608", "S603", "S607"]
+"tools/**" = ["S603", "S607"]

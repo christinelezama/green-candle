@@ -1,6 +1,6 @@
 # Green Candle rules for AI agents and contributors
 
-Status: **proposed**, 2026-12-22. In force once Christine approves.
+Updated 2026-12-22 for Phase 2. Christine reviews this file with the Phase 2 pull request.
 
 Green Candle is a research and paper-trading system for prediction markets. It asks whether a real edge exists after costs. "No" is an acceptable answer.
 
@@ -17,7 +17,14 @@ Read `docs/PROJECT_STATE.md` before starting work.
 - Change a strategy, risk rule or validation threshold automatically or silently.
 - Open the test block more than once per hypothesis.
 
-There is no dry-run flag, because no live path may exist.
+- Collect, import, store or model data from a source whose use is not `granted` in `config/permissions.toml`.
+- Mark a permission `granted` without Christine's written approval and the evidence.
+- Treat a public address, or a repository's code licence, as permission to use the data.
+- Commit market data, secrets or private correspondence. **This repository is public.**
+- Count a temporary rebate or promotion towards a strategy passing.
+- Draw any conclusion about profit from synthetic data.
+
+There is no dry-run flag, because no live path may exist. `tools/guard.py` and the tests enforce these rules. Do not weaken either to make a build pass.
 
 ## Always
 
@@ -36,8 +43,9 @@ Try a failed task at most three times, changing something each time. Then stop, 
 
 ## Data and research rules
 
-- UTC everywhere. Store both exchange time and receive time.
+- UTC everywhere. Keep event, receive, availability and ingest times apart. Research reads through `read_as_of()`.
 - Decimals for prices, sizes and money. Never floats or whole cents.
+- Polymarket US and Polymarket International are different exchanges. Never mix their data or rules.
 - Use the exchange's official outcome. Never rebuild settlement from Binance or Coinbase.
 - Simulated buys pay the ask plus the historical fee. No midpoint fills.
 - The baseline is always the market's own price.

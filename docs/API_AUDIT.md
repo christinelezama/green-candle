@@ -1,5 +1,7 @@
 # Kalshi and Polymarket audit
 
+> **Phase 2 note, 2026-12-22.** Polymarket US is now the primary exchange, and [POLYMARKET_US_AUDIT.md](POLYMARKET_US_AUDIT.md) replaces the short section on it below. That section had the wrong public address, and gave the app's fee rate as if it applied to everyone. The Kalshi and Polymarket International findings stand.
+
 As of 2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md). This is not legal advice.
 
 **Result: the technical path is open, the permission path is not.** Kalshi's published agreements restrict what Green Candle most wants to do, which is to store Kalshi data and model it without trading. Get this answered in writing before building the Kalshi collector.

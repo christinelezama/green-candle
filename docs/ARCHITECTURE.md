@@ -1,6 +1,35 @@
 # Architecture
 
-Proposed 2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md). Nothing here is implemented.
+Proposed 2026-12-22, and partly built in Phase 2. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md).
+
+## As built in Phase 2
+
+The design below was kept. This section records what exists and where it differs.
+
+| Part | File in `src/green_candle/` | State |
+|---|---|---|
+| Permission gate | `permissions.py`, `config/permissions.toml` | Built. No permit, no connection and no import |
+| Network client | `scout/http.py` | Built. `GET` only, listed paths only, no credentials, at most three tries |
+| Polymarket US adapter | `scout/polymarket_us.py` | Built from documents. **Never run against the live API** |
+| File import | `scout/files.py` | Built for Binance Vision candles and Time and Sales reports. Switched off |
+| Collector | `scout/collector.py` | Built. Runs only on the synthetic exchange today |
+| VAULT | `vault/` | Built: raw, clean, state, manifest, backup, as-of reads |
+| SENTINEL | `sentinel/` | Built: freshness, errors, disk, gaps, data quality. No exposure limits yet |
+| Fees and unit economics | `fees.py`, `economics.py`, `report.py` | Built |
+| Build guard | `tools/guard.py` | Built. Fails on trading code, network use elsewhere, secrets and data |
+| QUANT, LAB, AUDITOR, TERMINAL | Empty folders | Not started |
+
+What differs from the proposal:
+
+- The primary exchange is Polymarket US. Its public API has no trade feed, so `fetch_trades` reports that instead of returning nothing.
+- An interface method returns the raw response, and a separate normalizer turns it into rows. One bad field therefore never costs the original.
+- The collector keeps two kinds of limit apart: 429 stops the whole cycle, while another error skips one market.
+- `pyarrow` and `zstandard` were added. Both are needed to write Parquet and compressed raw files with exact decimals.
+- The dashboard is still to come. `green-candle status` covers health for now.
+
+To add an exchange: list its host and paths in `scout/http.py`, write a source and a normalizer, add its fees, and add it to the permission register. VAULT and SENTINEL do not change.
+
+# Original design
 
 **One Python package, one always-on collector process, and files on disk.** The seven module names are folders in that package, not services and not AI agents. The first milestone builds only SCOUT and VAULT, plus a thin slice of SENTINEL for data freshness.
 
@@ -30,22 +59,26 @@ Exchanges ──GET only──> SCOUT ──raw files──> VAULT ──clean P
 Research code sees only these types. Kalshi and Polymarket details stay inside adapters.
 
 ```python
-class MarketDataSource(Protocol):          # read-only by design: it has no order method
+class MarketDataSource(Protocol):  # read-only by design: it has no order method
     exchange_id: str
+
     def discover_markets(self, asset: str | None = None) -> Iterable[RawRecord]: ...
     def fetch_orderbook(self, native_id: str) -> RawRecord: ...
     def fetch_trades(self, cursor: str | None) -> tuple[list[RawRecord], str | None]: ...
     def fetch_settlement(self, native_id: str) -> RawRecord | None: ...
     def fetch_fee_schedule(self) -> Iterable[RawRecord]: ...
 
-class Normalizer(Protocol):                # raw to clean, pure and repeatable
+
+class Normalizer(Protocol):  # raw to clean, pure and repeatable
     def to_rows(self, record: RawRecord) -> Iterable[CleanRow]: ...
+
 
 class ProbabilityModel(Protocol):
     def fit(self, features: Frame, outcomes: Frame) -> None: ...
     def predict_proba(self, features: Frame) -> Series: ...
 
-class FillModel(Protocol):                 # LAB only
+
+class FillModel(Protocol):  # LAB only
     def simulate(self, order: SimOrder, book: BookReplay, fees: FeeSchedule) -> list[SimFill]: ...
 ```
 

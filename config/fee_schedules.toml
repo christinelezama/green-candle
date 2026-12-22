@@ -1,0 +1,77 @@
+# Dated fee schedules. fee = coefficient * contracts * price * (1 - price)
+# Times are UTC. valid_to is exclusive. Never edit a past row: close it and add a new one.
+# kind = "standard" is what a strategy must survive. kind = "promotion" never counts towards passing.
+
+[[schedule]]
+fee_id = "pmus-api-taker-2026-11-21"
+exchange_id = "polymarket_us"
+channel = "api"
+liquidity_role = "taker"
+kind = "standard"
+coefficient = "0.0695"
+rounding = "order_cent_half_even"
+valid_from = "2026-11-21T05:01:00Z"   # 12:01 AM ET
+label = "PARTIALLY VERIFIED"
+source_url = "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Fee%20Change%20for%20API%20Takers%20(2026.11.21).pdf"
+
+[[schedule]]
+fee_id = "pmus-api-taker-promo-2026-11-21"
+exchange_id = "polymarket_us"
+channel = "api"
+liquidity_role = "taker"
+kind = "promotion"
+coefficient = "0.0695"
+rebate_fraction = "0.70"
+rounding = "order_cent_half_even"
+valid_from = "2026-11-21T05:01:00Z"
+valid_to = "2027-01-01T05:00:00Z"     # Ends December 31, 2026, read as midnight ET
+label = "PARTIALLY VERIFIED"
+source_url = "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Fee%20Change%20for%20API%20Takers%20(2026.11.21).pdf"
+
+[[schedule]]
+fee_id = "pmus-app-taker-tier1-2026-11-26"
+exchange_id = "polymarket_us"
+channel = "app"
+liquidity_role = "taker"
+kind = "standard"
+coefficient = "0.11"
+rounding = "order_cent_half_even"
+valid_from = "2026-11-26T02:45:00Z"   # 9:45 PM ET on November 25
+label = "PARTIALLY VERIFIED"
+source_url = "https://marketmath.io/news/polymarket-us-api-rebate-app-fee-increase-november-2026"
+
+[[schedule]]
+fee_id = "pmus-api-maker-2026-10-19"
+exchange_id = "polymarket_us"
+channel = "api"
+liquidity_role = "maker"
+kind = "standard"
+coefficient = "0"                     # No maker rebate below $10M of monthly maker volume
+rounding = "order_cent_half_even"
+valid_from = "2026-10-19T17:00:00Z"
+label = "PARTIALLY VERIFIED"
+source_url = "https://docs.polymarket.us/fees"
+
+[[schedule]]
+fee_id = "kalshi-crypto-taker"
+exchange_id = "kalshi"
+channel = "api"
+liquidity_role = "taker"
+kind = "standard"
+coefficient = "0.07"
+rounding = "kalshi_balance_cent"
+valid_from = "2026-12-22T00:00:00Z"   # First verified date, not the day it began
+label = "PARTIALLY VERIFIED"
+source_url = "https://kalshi.com/fee-schedule"
+
+[[schedule]]
+fee_id = "kalshi-crypto-maker"
+exchange_id = "kalshi"
+channel = "api"
+liquidity_role = "maker"
+kind = "standard"
+coefficient = "0"
+rounding = "kalshi_balance_cent"
+valid_from = "2026-12-22T00:00:00Z"
+label = "PARTIALLY VERIFIED"
+source_url = "https://docs.kalshi.com/getting_started/fee_rounding"

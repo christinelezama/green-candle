@@ -1,6 +1,27 @@
 # Database design
 
-Proposed 2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md). Nothing is built. The SQL below was run once against an empty in-memory DuckDB 2.0.1 to confirm that it parses and that its keys resolve. VERIFIED for syntax, and for the leakage check in `feature_snapshots` rejecting a bad row.
+Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md).
+
+## As built in Phase 2
+
+`src/green_candle/vault/schema.py` is now the definition. The SQL further down is the original proposal. Differences:
+
+| Change | Why |
+|---|---|
+| `available_at` and `availability_basis` on every observed row | Keeps "when it was knowable" apart from "when we downloaded it". Unknown availability can never enter a simulation, and an assumed delay must be asked for by name |
+| `market_versions` instead of `markets`, with `markets` as a view of the latest | Keeps every change, so a simulation sees the status and opening price as they were then |
+| `orderbook_snapshots.levels` holds each level with the exchange's own side name | Polymarket US has one book of bids and offers. Kalshi has two lists of bids |
+| `market_trades.trade_id_basis` | Time and Sales has no trade id, so one is derived from the file and line |
+| Reference prices are bars | That is what the sources offer |
+| Fee schedules live in `config/fee_schedules.toml` | One reviewed copy, loaded into each query session |
+| Health, quality issues and experiments are in SQLite | They change all the time. The experiment tables refuse edits, deletions, and a second opening of the test block |
+| Not created yet: predictions, simulated orders and fills, positions, risk events, metrics, wallets, book updates | DERIVED is reserved. Only `feature_snapshots` has its leakage rule fixed |
+
+Not built yet: the nightly merge of small files, and the weekly rebuild test on real data.
+
+## Original proposal
+
+The SQL below was run once against an empty in-memory DuckDB 2.0.1 to confirm that it parses and that its keys resolve. VERIFIED for syntax, and for the leakage check in `feature_snapshots` rejecting a bad row.
 
 **DuckDB with partitioned Parquet is sufficient for the first implementation, plus one small SQLite file for the collector's own state.** DuckDB allows one writing process at a time, so the always-on collector must not share a DuckDB file with a notebook or dashboard. The collector writes files and SQLite. Everything else reads.
 

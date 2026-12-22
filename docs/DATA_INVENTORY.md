@@ -1,5 +1,25 @@
 # Data inventory
 
+## Phase 2 update, 2026-12-22
+
+**Nothing has been imported, and none of these datasets covers Polymarket US.** The table below is unchanged from the first audit except where this section says so. Rights are judged in [DATA_PERMISSIONS.md](DATA_PERMISSIONS.md).
+
+| New or changed | Finding | Label |
+|---|---|---|
+| Polymarket US Time and Sales | Every trade, daily CSV, free. No side, no trade id. Start date unknown. The first dataset that covers our own exchange | PARTIALLY VERIFIED |
+| Polymarket US Daily Market Report | One row per contract per day, with settlement | PARTIALLY VERIFIED |
+| Polymarket US index price API | Settlement-index candles down to one second. Depth of history unknown | PARTIALLY VERIFIED |
+| Polymarket US order book history | None found | PARTIALLY VERIFIED |
+| Binance Vision | Terms now allow personal trading with your own money, on top of CC BY-NC-SA | PARTIALLY VERIFIED |
+| SII-WANGZJ | Confirmed again: 311 GB, to 2026-12-12, fills only | PARTIALLY VERIFIED |
+| PolyOrderbooks | Its page does not say which Polymarket exchange it recorded | PARTIALLY VERIFIED |
+
+Results on Polymarket International do not transfer to Polymarket US. The settlement source, fees, traders and matching all differ.
+
+**The recommendation below is paused.** Importing the Marketlens samples now waits for your decision on whether a publisher's licence is enough.
+
+# First audit
+
 As of 2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md). Dataset facts come from each publisher's own page and are PARTIALLY VERIFIED unless marked.
 
 **Recommendation: start with the Marketlens free samples and the PolyOrderbooks Zenodo file, about 0.2 GB together.** Both have order books, cover short crypto markets and carry a CC BY 4.0 licence. Add PMData (5.6 GB) if Christine approves. They are enough to build and test the pipeline. They are far too short to prove or reject an edge.
