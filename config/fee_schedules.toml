@@ -11,7 +11,7 @@ kind = "standard"
 coefficient = "0.0695"
 rounding = "order_cent_half_even"
 valid_from = "2026-11-21T05:01:00Z"   # 12:01 AM ET
-label = "PARTIALLY VERIFIED"
+label = "VERIFIED"
 source_url = "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Fee%20Change%20for%20API%20Takers%20(2026.11.21).pdf"
 
 [[schedule]]
@@ -25,7 +25,7 @@ rebate_fraction = "0.70"
 rounding = "order_cent_half_even"
 valid_from = "2026-11-21T05:01:00Z"
 valid_to = "2027-01-01T05:00:00Z"     # Ends December 31, 2026, read as midnight ET
-label = "PARTIALLY VERIFIED"
+label = "VERIFIED"
 source_url = "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20Fee%20Change%20for%20API%20Takers%20(2026.11.21).pdf"
 
 [[schedule]]
@@ -37,6 +37,7 @@ kind = "standard"
 coefficient = "0.11"
 rounding = "order_cent_half_even"
 valid_from = "2026-11-26T02:45:00Z"   # 9:45 PM ET on November 25
+# The rate is on the official fee page. The start time is from this press report.
 label = "PARTIALLY VERIFIED"
 source_url = "https://marketmath.io/news/polymarket-us-api-rebate-app-fee-increase-november-2026"
 
@@ -49,7 +50,7 @@ kind = "standard"
 coefficient = "0"                     # No maker rebate below $10M of monthly maker volume
 rounding = "order_cent_half_even"
 valid_from = "2026-10-19T17:00:00Z"
-label = "PARTIALLY VERIFIED"
+label = "VERIFIED"
 source_url = "https://docs.polymarket.us/fees"
 
 [[schedule]]

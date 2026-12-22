@@ -23,7 +23,7 @@ Three things are easy to confuse:
 
 ## Polymarket US
 
-Source: the [Terms of Service](https://polymarket.us/tos), effective 2026-10-22, read from a copy stored on 2026-10-21. PARTIALLY VERIFIED. A newer version may exist.
+Source: the [Terms of Service](https://polymarket.us/tos), effective 2026-10-22, read from a copy stored on 2026-10-21. PARTIALLY VERIFIED. The live page still embeds a Google document, which could not be opened directly on 2026-12-22. A newer version may exist.
 
 | Section | What it says | Effect on us |
 |---|---|---|
@@ -34,9 +34,9 @@ Source: the [Terms of Service](https://polymarket.us/tos), effective 2026-10-22,
 | 7(i) | Do not use the app "or any data, analytics or documentation to train, fine tune or otherwise improve" an AI or ML model, tool, agent or platform | Blocks fitting models as QUANT was designed |
 | 19 | Copy content only where expressly permitted in writing | No stated right to a database |
 
-The [participant agreement](https://polymarketexchange.com/files/legal/latest/participant-agreement), version 1.4 of 2026-08-06, adds that exchange data is proprietary and may not be redistributed. It binds account holders. PARTIALLY VERIFIED.
+The [participant agreement](https://polymarketexchange.com/files/legal/latest/participant-agreement), version 1.4 of 2026-08-06, says in clause 22 that data available through the system is proprietary, may be used "solely as permitted" by the agreement, the rules and the law, and may not be redistributed without permission. It binds account holders. VERIFIED, read 2026-12-22.
 
-Pointing the other way, the Polymarket Institute says its exchange data is "accessible to students, researchers, and learners" and lists the US public API and both daily reports ([Institute](https://institute.polymarket.com/data), copy of 2026-12-18). It states no licence. It is a good reason to ask, and not a permission.
+Pointing the other way, the Polymarket Institute says its exchange data is "accessible to students, researchers, and learners" and lists the US public API and both daily reports ([Institute](https://institute.polymarket.com/data), read 2026-12-22). It states no licence. It is a good reason to ask, and not a permission.
 
 ### Where the line probably falls
 

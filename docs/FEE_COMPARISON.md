@@ -14,7 +14,7 @@ As of 2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md). Th
 | Polymarket US, app, under $10,000 a month | 0.11 × P × (1 − P) | Same | None used |
 | Kalshi, crypto | 0.07 × P × (1 − P) | 0 on nearly all crypto series | None used |
 
-All are PARTIALLY VERIFIED. Sources are in [POLYMARKET_US_AUDIT.md](POLYMARKET_US_AUDIT.md), [API_AUDIT.md](API_AUDIT.md) and `config/fee_schedules.toml`. Kalshi figures assume balances kept to the cent, which is the less favorable case. Kalshi's [fee page](https://kalshi.com/fee-schedule) still shows a maximum of $1.75 per 100 contracts (copy of 2026-12-22).
+The Polymarket US API rates are VERIFIED on the official [fee page](https://docs.polymarket.us/fees) and notice, read 2026-12-22. So is the app rate, though its start time comes from press. The Kalshi rates are PARTIALLY VERIFIED. Sources are in [POLYMARKET_US_AUDIT.md](POLYMARKET_US_AUDIT.md), [API_AUDIT.md](API_AUDIT.md) and `config/fee_schedules.toml`. Kalshi figures assume balances kept to the cent, which is the less favorable case. Kalshi's [fee page](https://kalshi.com/fee-schedule) still shows a maximum of $1.75 per 100 contracts (copy of 2026-12-22).
 
 Polymarket US changed its fees at least five times between October 19 and November 25. A backtest must use the dated schedule, and a plan must survive the next change.
 

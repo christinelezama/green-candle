@@ -6,7 +6,7 @@
 
 | New or changed | Finding | Label |
 |---|---|---|
-| Polymarket US Time and Sales | Every trade, daily CSV, free. No side, no trade id. Start date unknown. The first dataset that covers our own exchange | PARTIALLY VERIFIED |
+| Polymarket US Time and Sales | Every trade, daily CSV, free. No side, no trade id. 419 files from 2025-10-29, 52 GB, with recent days over 600 MB. The first dataset that covers our own exchange | VERIFIED for dates and size, PARTIALLY VERIFIED for columns |
 | Polymarket US Daily Market Report | One row per contract per day, with settlement | PARTIALLY VERIFIED |
 | Polymarket US index price API | Settlement-index candles down to one second. Depth of history unknown | PARTIALLY VERIFIED |
 | Polymarket US order book history | None found | PARTIALLY VERIFIED |

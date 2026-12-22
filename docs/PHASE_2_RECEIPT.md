@@ -16,11 +16,13 @@ As of 2026-12-22. What was done, what was run, and what was not. Labels are defi
 | Public data comes from `gateway.polymarket.us` without a key. Trading uses a different host | VERIFIED in the official library's code |
 | The WebSocket needs a key, even for public data | VERIFIED in the same code |
 | Terms prohibit bulk downloads, and training AI or ML on any of the data | PARTIALLY VERIFIED, stored copy |
-| API taker fee is 1.74¢ at a 50¢ price, against 1.75¢ at Kalshi | PARTIALLY VERIFIED |
-| BTC, ETH, SOL and XRP trade at 5 minutes | PARTIALLY VERIFIED, press |
-| ETH, SOL and XRP at 15 minutes. Tick size, minimum order, spread and depth | UNKNOWN |
+| API taker fee is 1.74¢ at a 50¢ price, against 1.75¢ at Kalshi | VERIFIED for Polymarket US, PARTIALLY VERIFIED for Kalshi |
+| Bitcoin contracts: 1¢ tick, 0.01 contract minimum, settled on a 60-second index average, ties pay Up | VERIFIED |
+| Daily trade files go back to 2025-10-29 and total 52 GB | VERIFIED |
+| BTC, ETH, SOL and XRP trade at 5 minutes | PARTIALLY VERIFIED, press. Official documents still describe Bitcoin only |
+| ETH, SOL and XRP at 15 minutes. Spread and depth | UNKNOWN |
 
-The official sites are refused by this machine's network, so their pages were read as stored copies or summaries. Details: [POLYMARKET_US_AUDIT.md](POLYMARKET_US_AUDIT.md), [FEE_COMPARISON.md](FEE_COMPARISON.md).
+The main official pages were read directly after Christine allowed the sites. The terms are still a stored copy, because the live page embeds a document this machine cannot open. Details: [POLYMARKET_US_AUDIT.md](POLYMARKET_US_AUDIT.md), [FEE_COMPARISON.md](FEE_COMPARISON.md).
 
 ## 2. What was implemented
 
@@ -76,7 +78,7 @@ Nothing real may be collected, stored or modelled today. The reasons, and a draf
 ## 6. Blockers
 
 1. Written permission from Polymarket US. This blocks collection, calibration on real prices, and modelling.
-2. Current official pages, rulebook chapter 5 and the Time and Sales file list could not be opened from here.
+2. The live terms could not be opened from here. Someone should check their effective date in a browser.
 3. No past order books were found for Polymarket US. Books that are not recorded live are lost.
 
 ## 7 and 8. What runs on the Mac mini now, and how
@@ -103,11 +105,12 @@ There is no background service to start, because there is nothing it may collect
 |---|---|---|
 | Eight series, one book every 5 seconds | About 32 MB | About 12 GB |
 | Allowing five times more | About 160 MB | About 60 GB |
+| Every Time and Sales file, uncompressed, if permitted | Over 600 MB on 2026-12-21, and growing | 52 GB so far |
 
-ASSUMPTION. Measured on invented 20-level books, at 106 bytes raw plus 128 bytes in Parquet per snapshot. Either case fits the 245 GB disk for a year.
+ASSUMPTION. Measured on invented 20-level books, at 106 bytes raw plus 128 bytes in Parquet per snapshot. Either book case fits the 245 GB disk for a year. The Time and Sales files should be filtered to crypto one day at a time, not kept whole.
 
 ## 10. Next milestone
 
-**A permitted, seven-day recording of one market series, with every gap logged.** It starts when Polymarket US agrees. First come fewer than 20 calls to confirm field names, tick size and minimum order.
+**A permitted, seven-day recording of one market series, with every gap logged.** It starts when Polymarket US agrees. First come fewer than 20 calls to confirm field names, and the markets for ETH, SOL and XRP.
 
-Until then, two steps need no exchange data: reading the current official pages, and importing a small Binance Vision sample if Christine approves it.
+Until then, one step needs no exchange data: importing a small Binance Vision sample, if Christine approves it.
