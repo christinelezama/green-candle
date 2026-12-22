@@ -1,0 +1,26 @@
+# Data never enters Git (AGENTS.md)
+/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.ndjson
+*.ndjson.zst
+*.part
+# Secrets never enter Git
+.env
+.env.*
+*.pem
+*.key
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store

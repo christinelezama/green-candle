@@ -2,7 +2,14 @@
 
 As of 2026-12-22. Read this first. It says where Green Candle stands and which document holds the detail.
 
-**Verdict: HOLD.** The engineering path is clear, cheap and low risk. The right to collect and store Kalshi data for paper-only research is not. See [MVP_PLAN.md](MVP_PLAN.md) for the release conditions.
+| Verdict | | Why |
+|---|---|---|
+| Engineering | **GO** | The foundation is built and tested on synthetic data |
+| Data collection | **BLOCKED** | Polymarket US terms prohibit bulk downloads and AI or ML training. A question is drafted, not sent |
+| Strategy profitability | **UNPROVEN** | No strategy has been tested, and no real data has been collected |
+| Live trading | **NOT AUTHORIZED** | No such code exists, and the build fails if it is added |
+
+The first audit's single verdict was HOLD, for the same kind of reason at Kalshi. What was done in Phase 2 is in [PHASE_2_RECEIPT.md](PHASE_2_RECEIPT.md).
 
 ## Evidence labels used in every document
 
@@ -20,11 +27,13 @@ As of 2026-12-22. Read this first. It says where Green Candle stands and which d
 
 | Item | State | Label |
 |---|---|---|
-| Green Candle source code | None. The repository was empty when cloned on 2026-12-22 | VERIFIED |
+| Green Candle source code | Phase 2 foundation on `feature/polymarket-us-foundation`: SCOUT, VAULT, SENTINEL, fees. QUANT, LAB, AUDITOR and TERMINAL are empty | VERIFIED |
+| Branches | There is no `main`. GitHub's default branch is `audit/prediction-markets` | VERIFIED |
+| Visibility | **The repository is public** | VERIFIED |
 | Apex Trade folder or repository | Christine confirmed none exists | VERIFIED |
 | Uncommitted work to preserve | None in the repository. Local machines were not inspected | VERIFIED for the repository, UNKNOWN for local machines |
 | Memecoin research | Three design and audit documents, no implementation. Untouched by this audit | VERIFIED |
-| Tests, dependencies, CI | None | VERIFIED |
+| Tests, dependencies, CI | See [PHASE_2_RECEIPT.md](PHASE_2_RECEIPT.md) | VERIFIED |
 
 Earlier documents:
 
@@ -48,15 +57,19 @@ These are ideas, not code.
 
 ## What changed in the direction
 
-- Kalshi is the primary exchange. Polymarket International is a research data source only. Polymarket US is a third, separate exchange.
-- The target is crypto up/down contracts at 5 minutes, 15 minutes and 1 hour.
+- **Phase 2, 2026-12-22:** Polymarket US replaces Kalshi as the primary exchange. Kalshi may return once its data terms are clear. Polymarket International is a possible historical source only, and is a different exchange.
+- The target is BTC, ETH, SOL and XRP up/down contracts at 5 and 15 minutes.
 - On 2026-12-11 Christine said Green Candle would eventually trade real money. The 2026-12-22 brief authorizes none, and it governs. Commercial-use limits are still flagged per dataset in [DATA_INVENTORY.md](DATA_INVENTORY.md) so that the later choice stays open.
 
 ## Open decisions for Christine
 
-1. How to resolve Kalshi's data terms. The recommendation is to ask Kalshi in writing before collecting anything.
-2. Whether a read-only Kalshi API key counts as a "trading credential". Without one there is no Kalshi WebSocket, only REST polling, and our keyless test calls were often refused.
-3. Whether to approve the 5.6 GB PMData download.
+1. **Send the question to Polymarket US?** The draft is in [DATA_PERMISSIONS.md](DATA_PERMISSIONS.md). Everything about real data waits for it.
+2. Approve a small download of Binance Vision reference prices? Its terms allow personal use and personal trading.
+3. Is a dataset publisher's own licence enough to import the Marketlens samples (184 MB)?
+4. Should the repository stay public?
+5. Create a `main` branch, and make it the default?
+
+Waiting, not urgent: Kalshi's data terms, a read-only Kalshi key, and the 5.6 GB PMData download.
 
 ## Document map
 
@@ -64,7 +77,11 @@ These are ideas, not code.
 |---|---|
 | [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) | Verdict on each of the 13 named repositories |
 | [SECURITY_AUDIT.md](SECURITY_AUDIT.md) | Threats found, and what was not checked |
-| [API_AUDIT.md](API_AUDIT.md) | Exchange access, terms, fees, settlement, markets |
+| [PHASE_2_RECEIPT.md](PHASE_2_RECEIPT.md) | What Phase 2 built, tested and left open |
+| [POLYMARKET_US_AUDIT.md](POLYMARKET_US_AUDIT.md) | The primary exchange: access, markets, settlement, fees |
+| [DATA_PERMISSIONS.md](DATA_PERMISSIONS.md) | What each source allows, and the draft question |
+| [FEE_COMPARISON.md](FEE_COMPARISON.md) | Unit economics of Polymarket US and Kalshi |
+| [API_AUDIT.md](API_AUDIT.md) | First audit of Kalshi and Polymarket International |
 | [DATA_INVENTORY.md](DATA_INVENTORY.md) | Datasets, licences and our own sample checks |
 | [STRATEGY_REGISTRY.md](STRATEGY_REGISTRY.md) | H01 to H12, wallets, papers |
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schemas and storage |

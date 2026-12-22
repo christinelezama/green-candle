@@ -6,6 +6,8 @@ As of 2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md). No
 
 ## Order of work
 
+> **Phase 2 order, 2026-12-22:** H01, H12, H05, H06, H02, H10. Reasons are in [MVP_PLAN.md](MVP_PLAN.md). All twelve hypotheses are kept, and none has been tested. The table below is the first audit's order.
+
 | Priority | Hypotheses | Why |
 |---|---|---|
 | 1 | H12, H01 | Need only prices, outcomes and fees. They answer the main question first |

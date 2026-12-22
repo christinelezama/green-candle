@@ -1,8 +1,56 @@
-# MVP plan and verdict
+# MVP plan
 
-2026-12-22. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md).
+2026-12-22, revised for Phase 2. Labels are defined in [PROJECT_STATE.md](PROJECT_STATE.md).
 
-# HOLD
+**The foundation is built. The next step is a letter, not code.** Real data waits for a written answer from Polymarket US. The [first plan](#first-plan-kalshi-first), which put Kalshi first, is kept below.
+
+## Stages
+
+| # | Stage | Done when | State |
+|---|---|---|---|
+| 1 | Skeleton, guard, permission gate, CI | The build fails when an order function is added | **Done** |
+| 2 | VAULT: raw, clean, manifests, recovery, backup | 100 forced kills lose no committed record | **Done** |
+| 3 | SCOUT and SENTINEL on a synthetic exchange | The demo runs end to end | **Done** |
+| 4 | Permission | A written answer, recorded in `config/permissions.toml` | **Waiting for Christine to send the question** |
+| 5 | First contact: fewer than 20 requests | Series names, tick, minimum size and rounding confirmed. Parser fixed where the documents were wrong | Needs 4 |
+| 6 | 24-hour pilot on the Mac mini | 99% of minutes covered, disk use measured, all outcomes reconciled | Needs 5 |
+| 7 | 14-day run, with daily backup and a restore test | Gate G0 in [VALIDATION_PROTOCOL.md](VALIDATION_PROTOCOL.md) | Needs 6 |
+| 8 | Calibration research, H12 and H01 | Registered first, then judged by the protocol | Needs 7 and separate approval |
+
+If only the daily reports are permitted, skip to a Time and Sales study: calibration by price and time left. It needs no collector.
+
+If the answer is no, the choices are Kalshi's answer, a licence, or stopping the exchange-data part. The code does not depend on one exchange.
+
+## Useful work that needs no exchange permission
+
+1. Reference prices from Binance Vision, after approval of a specific download. This allows volatility and regime features (H06) and a fair-price model that has never seen an exchange price.
+2. Time and Sales study design, registered before any data is opened.
+3. Merging small Parquet files each night, and a start-up service for the Mac mini. Both are needed before stage 6.
+
+## Research order
+
+Set by realistic profit, not by interest. Cards are in [STRATEGY_REGISTRY.md](STRATEGY_REGISTRY.md).
+
+| Order | Topic | Card | Why here |
+|---|---|---|---|
+| 1 | Calibration and leftover errors | H01 | Answers the main question. Slow signals survive a home connection |
+| 2 | Favorite-longshot pricing | H12 | Needs only prices and outcomes. Fees are lowest at the extremes |
+| 3 | Cross-asset relationships | H05 | Can use outside prices. Effective only if slower than the market's own reaction |
+| 4 | Volatility and regimes | H06 | Can use outside prices. Supports 1 to 3 rather than trading alone |
+| 5 | Short-term mean reversion | H02 | An early exit costs about 5.5¢ with a 2¢ spread, so the bar is high |
+| 6 | Maker against taker | H10 | Fees favor makers, but it needs books and trade sides |
+
+## Cost
+
+$0 so far, and $0 planned.
+
+---
+
+# First plan, Kalshi first
+
+Kept as written on 2026-12-22, before the change of exchange. Its verdict was:
+
+## HOLD
 
 Important questions remain unresolved. The main one is permission, not engineering.
 
